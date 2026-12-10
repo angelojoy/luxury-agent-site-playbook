@@ -144,6 +144,7 @@
         <div class="foot-btns">
           <button class="icon-btn" data-act="theme" aria-label="${S.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}">${S.theme === "dark" ? I.sun : I.moon}</button>
           <button class="icon-btn" data-act="keys" aria-label="Keyboard shortcuts">${I.keys}</button>
+          <button class="icon-btn" data-act="top" aria-label="Back to the top of the page">${I.up}</button>
         </div>
       </div>`;
   }
@@ -541,6 +542,7 @@
     if (act === "cmdk") openCmd();
     else if (act === "close-layer") closeLayer();
     else if (act === "keys") openKeys();
+    else if (act === "top") scrollTo({ top: 0, behavior: RM.matches ? "auto" : "smooth" });
     else if (act === "theme") toggleTheme();
     else if (act === "copy") copyPrompt();
     else if (act === "toggle-step") toggleWholeStep();
