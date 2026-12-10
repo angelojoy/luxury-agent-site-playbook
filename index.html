@@ -1,0 +1,577 @@
+<title>Luxury Agent Site Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: brief panel on top, then a sticky phase rail beside a column of step cards. Each step = checklist + deliverable + copyable Claude Code prompt. */
+:root {
+  --bg: #edefee;
+  --surface: #f8f9f8;
+  --ink: #12161b;
+  --muted: #59626a;
+  --line: #d2d8d8;
+  --accent: #1d5960;
+  --accent-soft: #dbe7e7;
+  --done: #2c6a3d;
+  --code-bg: #e4e8e8;
+  --display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1215; --surface: #161b1f; --ink: #e6eaea; --muted: #98a2a9; --line: #2a3238;
+    --accent: #82c4c8; --accent-soft: #1a2b2e; --done: #7cc08a; --code-bg: #1d2428; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1215; --surface: #161b1f; --ink: #e6eaea; --muted: #98a2a9; --line: #2a3238;
+  --accent: #82c4c8; --accent-soft: #1a2b2e; --done: #7cc08a; --code-bg: #1d2428; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+a { color: var(--accent); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+.eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* Header */
+header.top { padding-block: 48px 28px; display: grid; gap: 18px; border-bottom: 1px solid var(--line); }
+header.top h1 { font-family: var(--display); font-weight: 500; font-size: clamp(34px, 6vw, 60px); line-height: 1.02; letter-spacing: -.01em; }
+header.top h1 em { font-style: italic; color: var(--accent); }
+header.top p.lede { max-width: 64ch; color: var(--muted); margin: 0; font-size: 16px; }
+.progress { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bar { flex: 1 1 240px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; min-width: 0; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
+.progress .count { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
+button { font: inherit; cursor: pointer; }
+.btn-quiet { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 4px 12px; font-size: 12px; }
+.btn-quiet:hover { color: var(--ink); border-color: var(--muted); }
+.confirm { font-size: 12px; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
+.confirm button { background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: 4px 12px; font-size: 12px; }
+
+/* Brief */
+section.brief { padding-block: 28px; border-bottom: 1px solid var(--line); display: grid; gap: 16px; }
+.brief-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brief-head h2 { font-family: var(--display); font-weight: 500; font-size: 26px; }
+.brief-head p { margin: 0; color: var(--muted); font-size: 13px; max-width: 60ch; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 16px; }
+.fields label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.fields input {
+  font: inherit; font-size: 14px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0;
+}
+.fields input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+
+/* Main grid */
+.main { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; padding-top: 32px; }
+nav.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; display: grid; gap: 2px; }
+nav.rail a {
+  display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; text-decoration: none;
+  color: var(--muted); padding: 7px 8px; border-radius: 6px; font-size: 13.5px;
+}
+nav.rail a:hover { background: var(--accent-soft); color: var(--ink); }
+nav.rail a.active { color: var(--ink); background: var(--accent-soft); }
+nav.rail .n { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+nav.rail .tick { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--line); }
+nav.rail .tick.part { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); border-color: var(--accent); }
+nav.rail .tick.full { background: var(--done); border-color: var(--done); }
+nav.rail .group { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 14px 8px 4px; font-weight: 600; }
+
+/* Phases */
+.phase { display: grid; gap: 16px; padding-bottom: 44px; scroll-margin-top: 16px; }
+.phase-head { display: grid; gap: 6px; }
+.phase-head .meta { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.phase-head .num { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.phase-head h2 { font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 1.1; }
+.phase-head .when { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.phase-head p { margin: 0; color: var(--muted); max-width: 66ch; }
+
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 12px; }
+.step.complete { border-color: color-mix(in srgb, var(--done) 45%, var(--line)); }
+.step-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.step h3 { font-size: 16.5px; font-weight: 600; }
+.step .state { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.step.complete .state { color: var(--done); font-weight: 600; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.checks label { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; cursor: pointer; }
+.checks input { margin: 3px 0 0; accent-color: var(--accent); width: 15px; height: 15px; }
+.checks input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.facts b { font-weight: 600; color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-right: 6px; }
+.facts code { font-family: var(--mono); font-size: 12px; }
+details.prompt { border-top: 1px dashed var(--line); padding-top: 10px; }
+details.prompt summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); list-style: none; display: flex; gap: 8px; align-items: center; }
+details.prompt summary::-webkit-details-marker { display: none; }
+details.prompt summary::before { content: "›"; display: inline-block; transition: transform .2s; font-size: 16px; line-height: 1; }
+details.prompt[open] summary::before { transform: rotate(90deg); }
+.prompt-box { position: relative; margin-top: 10px; }
+.prompt-box pre {
+  margin: 0; background: var(--code-bg); border-radius: 8px; padding: 14px 16px; padding-right: 74px;
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; color: var(--ink);
+}
+.prompt-box pre mark { background: var(--accent-soft); color: var(--accent); border-radius: 3px; padding: 0 2px; }
+.copy { position: absolute; top: 8px; right: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 3px 10px; font-size: 12px; }
+.copy:hover { border-color: var(--accent); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Benchmarks */
+.bench { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.bench article { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; }
+.bench h3 { font-family: var(--display); font-weight: 500; font-size: 20px; }
+.bench .url { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.bench dl { margin: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.bench dt { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.bench dd { margin: 0; }
+
+.stack { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.stack table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 560px; }
+.stack th, .stack td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.stack tr:last-child td { border-bottom: 0; }
+.stack th { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.stack td:first-child { font-weight: 600; white-space: nowrap; }
+
+footer { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 12px; color: var(--muted); font-size: 12.5px; display: grid; gap: 6px; }
+
+@media (max-width: 860px) {
+  .main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  nav.rail {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+    display: flex; overflow-x: auto; gap: 4px; padding-block: 8px; border-bottom: 1px solid var(--line);
+    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+  }
+  nav.rail .group { display: none; }
+  nav.rail a { flex: 0 0 auto; grid-template-columns: auto auto auto; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Agency playbook · Luxury residential · California</span>
+    <h1>Websites for agents who sell <em>eight-figure</em> homes.</h1>
+    <p class="lede">The step-by-step process for designing and building a premium site for a luxury agent or boutique brokerage, Oppenheim Group tier. Fill in the client brief once and every Claude Code prompt below is written for that client. Your checkmarks are saved in this browser.</p>
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <span class="count" id="count">0 of 0 tasks</span>
+      <span id="reset-wrap"><button class="btn-quiet" id="reset" type="button">Reset checklist</button></span>
+    </div>
+  </header>
+
+  <section class="brief" aria-labelledby="brief-title">
+    <div class="brief-head">
+      <h2 id="brief-title">Client brief</h2>
+      <p>These values fill the highlighted spots in every prompt. Leave a field blank and the prompt keeps a placeholder.</p>
+    </div>
+    <div class="fields" id="fields"></div>
+  </section>
+
+  <div class="main">
+    <nav class="rail" id="rail" aria-label="Phases"></nav>
+    <main id="phases"></main>
+  </div>
+
+  <footer>
+    <span>Research sources: Awwwards real estate and luxury collections, DesignRush 2026 roundup, Agent Image's write-ups of ogroup.com, Luxury Presence IDX guides. Vendor-written lists are treated as marketing, not rankings.</span>
+    <span>Compliance notes are a starting checklist, not legal advice. Confirm display rules with each client's MLS and broker.</span>
+  </footer>
+</div>
+
+<script>
+const FIELDS = [
+  { id: "agent", label: "Agent or team", ph: "e.g. Avery Lane Group" },
+  { id: "brokerage", label: "Brokerage", ph: "e.g. Compass" },
+  { id: "market", label: "Core market", ph: "e.g. Hollywood Hills & Sunset Strip" },
+  { id: "price", label: "Typical price band", ph: "e.g. $5M–$40M" },
+  { id: "mls", label: "MLS", ph: "e.g. The MLS (CLAW) / CRMLS" },
+  { id: "crm", label: "CRM", ph: "e.g. Follow Up Boss" },
+  { id: "domain", label: "Domain", ph: "e.g. averylane.com" },
+  { id: "repo", label: "Project repo folder", ph: "e.g. ~/Documents/clients/avery-lane" }
+];
+
+/* Each phase: steps with checks, deliverable, tools, and a Claude Code prompt. {{field}} = brief value. */
+const PHASES = [
+ { id: "brief", group: "Plan", title: "Brief & fit", when: "Days 1–2",
+   why: "Decide whether this is a template re-skin or a bespoke build, and collect every login and asset before design starts. Missing MLS approval is the most common thing that stalls a launch.",
+   steps: [
+    { t: "Discovery call", checks: [
+      "Niche and neighbourhoods they actually win in, with their last 12 months of closed deals",
+      "Who the site is for: buyers, sellers, developers, press, or recruiting agents",
+      "Current site and vendor (Agent Image, Luxury Presence, kvCore, custom) and what they dislike about it",
+      "Package: Signature (starter re-skin) or Bespoke (custom design and motion)"],
+      out: "docs/brief.md", tools: "Call notes, Claude Code",
+      prompt: `Create docs/brief.md for a luxury real estate website for {{agent}} ({{brokerage}}), selling {{price}} homes in {{market}}.
+Use my call notes pasted below. Sections: Who they are, Audience (ranked), Goals for the site (measurable), What they dislike about their current site, Must-have features, Assets we have, Assets we need, Open questions.
+Keep it to one page. Flag anything I didn't cover as an open question.
+
+NOTES:
+<paste notes>` },
+    { t: "Collect access and assets", checks: [
+      "California DRE licence number for every agent shown on the site",
+      "MLS membership and IDX/RESO data agreement started with {{mls}}",
+      "{{crm}} admin access or API key, domain registrar and DNS access for {{domain}}",
+      "Photo, video and drone library, logos, press clippings, testimonials, socials"],
+      out: "docs/access.md (no secrets in the repo)", tools: "1Password / shared vault",
+      prompt: `Create docs/access.md for the {{agent}} project: a checklist table of every account and asset we need (MLS {{mls}}, IDX vendor, {{crm}}, domain {{domain}}, Vercel, Sanity, Mux, Cloudinary, Google Search Console, GA4/PostHog, Matterport). Columns: item, owner, status, where it's stored. Never write real credentials into the file; point to the vault instead.` }
+ ]},
+ { id: "research", group: "Plan", title: "Competitor teardown", when: "Days 2–4",
+   why: "Score the sites this client competes with, then write down exactly where we will beat them. The benchmark cards at the end of this page are the starting set.",
+   steps: [
+    { t: "Benchmark the competition", checks: [
+      "Pick 6–8 sites: 3 direct local competitors of {{agent}}, plus ogroup.com, theagencyre.com, carolwood.com",
+      "Screenshot home, listing detail, search and a neighbourhood page, desktop and phone",
+      "Run PageSpeed Insights (mobile) on each and record LCP and the performance score",
+      "Score each 1–5: first impression, listing page, search, neighbourhood content, lead capture, speed"],
+      out: "docs/research.md + /research/screens", tools: "Claude built-in browser, PageSpeed Insights, Apify",
+      prompt: `Research the luxury real estate sites competing with {{agent}} in {{market}}.
+Benchmark set: ogroup.com, theagencyre.com, carolwood.com, plus 3 local competitors I'll list here: <names>.
+For each site, using the built-in browser: open home, one listing detail page, search, and one neighbourhood page; save screenshots to research/screens/<site>/. Score each 1–5 on first impression, listing page, search, neighbourhood content, lead capture and mobile. Record the PageSpeed mobile score and LCP.
+Write docs/research.md with the score table, 3 things worth borrowing from each site, and a "Where we win" list of 5 concrete gaps.` },
+    { t: "Write the positioning", checks: [
+      "One sentence: what {{agent}} is known for and for whom",
+      "3 proof points (sales record, press, specialism)",
+      "Tone of voice: 3 words it is and 3 words it is not"],
+      out: "docs/positioning.md", tools: "Claude Code",
+      prompt: `Using docs/brief.md and docs/research.md, write docs/positioning.md for {{agent}}: a one-line positioning statement, 3 proof points, a tone-of-voice table (is / is not), and 5 homepage headline options in that voice. No clichés like "luxury lifestyle" or "dream home".` }
+ ]},
+ { id: "brand", group: "Design", title: "Art direction", when: "Week 1–2",
+   why: "Luxury reads through restraint: type, space, photography and pace. Show the client two clear directions and pick one before any page is designed.",
+   steps: [
+    { t: "Two directions", checks: [
+      "Direction A and B, each with type pairing, palette, photo treatment and one motion idea",
+      "Build each as a single hero mock with the client's real photography",
+      "Client picks one direction, and you record the feedback"],
+      out: "Figma: Directions page", tools: "Figma + Figma MCP, Claude Code",
+      prompt: `Read docs/positioning.md. Propose two art directions for {{agent}}'s site, for {{price}} buyers in {{market}}. For each: name, mood in 2 lines, display + body typeface (Google Fonts or licensable), 5-colour palette with hex values, photo treatment, one signature motion moment.
+Then create both as hero mockups in Figma using the Figma MCP on a page called "Directions", using placeholder frames for photos I'll drop in.` },
+    { t: "Design tokens", checks: [
+      "Colour, type scale, spacing and radius as Figma variables",
+      "Same tokens exported to the starter's tokens file",
+      "Contrast check: body text passes WCAG AA on every background"],
+      out: "src/styles/tokens.css + Figma variables", tools: "Figma variables, Claude Code",
+      prompt: `From the chosen direction in Figma, create design tokens for the {{agent}} site: colours (light + dark if used), type scale (display, h1–h4, body, caption), spacing scale and radii. Write them to src/styles/tokens.css as CSS custom properties and wire them into tailwind.config. Check every text/background pair for WCAG AA contrast and list any that fail.` }
+ ]},
+ { id: "content", group: "Design", title: "Sitemap & content", when: "Week 2",
+   why: "Model the content so the agent can add a listing or a journal post in Sanity without touching design. The compliance blocks go in now, not at launch.",
+   steps: [
+    { t: "Sitemap and content model", checks: [
+      "Pages: Home, Properties (active, sold, off-market), Property detail, Neighbourhoods, About & Press, Sell (valuation), Journal, Contact",
+      "Sanity schemas: property, neighbourhood, agent, pressItem, post, testimonial, siteSettings",
+      "Off-market listings gated behind a 'request access' form"],
+      out: "docs/sitemap.md + sanity/schemas", tools: "Sanity, Claude Code",
+      prompt: `Write docs/sitemap.md for {{agent}}'s site (Home, Properties with active/sold/off-market, Property detail, Neighbourhoods, About & Press, Sell with a valuation form, Journal, Contact).
+Then create Sanity v3 schemas in sanity/schemas for: property (address, price, status, beds, baths, sqft, lot, gallery, video, matterport URL, floor plans, story, neighbourhood ref, MLS number, listing agent), neighbourhood, agent (incl. DRE licence number), pressItem, post, testimonial, siteSettings. Add validation and preview config.` },
+    { t: "Copy and compliance", checks: [
+      "Claude drafts all page copy in the agreed voice; the agent edits and approves it",
+      "California DRE licence numbers and brokerage name displayed on the site (footer + agent pages)",
+      "Equal Housing Opportunity logo, MLS/IDX attribution and data disclaimer",
+      "CCPA privacy policy, cookie notice and accessibility statement"],
+      out: "content/*.md, approved", tools: "Claude Code, client review",
+      prompt: `Draft all page copy for {{agent}} from docs/positioning.md into content/<page>.md. Include a footer compliance block: brokerage ({{brokerage}}), each agent's California DRE licence number (placeholders), Equal Housing Opportunity statement, and an MLS data disclaimer placeholder for {{mls}}. Mark every claim that needs a source (sales figures, rankings, press) with [VERIFY].` }
+ ]},
+ { id: "design", group: "Design", title: "Page design", when: "Week 2–3",
+   why: "Design the five templates that carry the site. Everything else is built from those parts.",
+   steps: [
+    { t: "Key templates in Figma", checks: [
+      "Home, Property detail, Properties index with map, Neighbourhood, Sell/valuation",
+      "Phone layouts for each, designed rather than squeezed",
+      "Built from the shared component library (nav, hero, gallery, stat row, CTA, footer)",
+      "Two client review rounds, with feedback in Figma comments"],
+      out: "Figma: approved templates", tools: "Figma + Figma MCP",
+      prompt: `Using the approved tokens and the Figma MCP, design these templates for {{agent}} on a page called "Templates": Home, Property detail, Properties index with map, Neighbourhood, Sell. Desktop 1440 and phone 390 for each. Use real copy from content/ and image placeholders sized to the real aspect ratios. Property detail must have: full-bleed gallery, key facts row, story, floor plans, 3D tour, location, and a private showing request.` }
+ ]},
+ { id: "build", group: "Build", title: "Build the site", when: "Week 3–5",
+   why: "Start from the agency starter so the work goes into this client's design rather than plumbing.",
+   steps: [
+    { t: "Project setup", checks: [
+      "New repo from the starter: Next.js (App Router, TypeScript), Tailwind, Sanity Studio at /studio",
+      "Vercel project with preview deploys on every branch",
+      "Environment variables set in Vercel, never committed",
+      "Sanity dataset seeded with 3 real properties and 2 neighbourhoods"],
+      out: "Live preview URL", tools: "Next.js, Sanity, Vercel, GitHub",
+      prompt: `In {{repo}}, set up the {{agent}} site: Next.js (App Router, TypeScript), Tailwind wired to src/styles/tokens.css, Sanity Studio embedded at /studio using the schemas in sanity/schemas, and ISR revalidation via a Sanity webhook. Add .env.example with every variable name and no values. Seed Sanity with 3 sample properties and 2 neighbourhoods clearly marked as samples.` },
+    { t: "Pages from Figma", checks: [
+      "Each template built from the Figma frames, component by component",
+      "next/image with AVIF/WebP and correct sizes on every image",
+      "Pixel check against Figma at 1440 and 390"],
+      out: "All templates on preview", tools: "Figma MCP, Claude Code, built-in browser",
+      prompt: `Build the Property detail template from Figma (I'll paste the frame link) using the Figma MCP. Reuse components in src/components; create new ones only where the design needs them. Data comes from the Sanity property schema. Then open the preview in the built-in browser at 1440 and 390 wide, compare with the Figma frame, and fix differences.` }
+ ]},
+ { id: "listings", group: "Build", title: "Listings & MLS data", when: "Week 4",
+   why: "Most luxury agents need their own listings to look extraordinary, plus search across the market. Split the two: exclusive and featured listings live in Sanity, market search comes from the IDX feed.",
+   steps: [
+    { t: "Choose the data route", checks: [
+      "Featured and off-market: entered in Sanity, full creative control",
+      "Market search: IDX vendor API or RESO Web API through {{mls}}, once the licence is approved",
+      "Confirm display rules: attribution, refresh frequency, which fields may be shown, and sold-data limits"],
+      out: "docs/listings-data.md", tools: "IDX vendor docs, MLS rules",
+      prompt: `Write docs/listings-data.md for {{agent}}: compare (1) Sanity-only featured listings, (2) an IDX vendor API, (3) a direct RESO Web API feed from {{mls}}. For each: cost, setup time, design control, SEO (are listing pages indexable on our domain?), compliance burden. Recommend a hybrid and list the display rules I must confirm with the MLS.` },
+    { t: "Search and sync", checks: [
+      "Scheduled sync job, with listings cached in our own store for speed",
+      "Search filters luxury buyers use: price, neighbourhood, view, lot size, architecture",
+      "Map view with active and recently sold listings",
+      "Attribution and disclaimer rendered on every IDX listing"],
+      out: "Working /properties search", tools: "Next.js route handlers, Vercel Cron",
+      prompt: `Implement IDX listing sync for {{agent}}: a Vercel Cron route that pulls active listings for {{market}} above the low end of {{price}} from the IDX API (client in src/lib/idx.ts, keys from env), normalises them to our Property type, and caches them. Build /properties with filters (price, neighbourhood, beds, view, lot size) and a map view. Render the MLS attribution and disclaimer on every IDX-sourced listing.` }
+ ]},
+ { id: "motion", group: "Build", title: "Media & motion", when: "Week 4–5",
+   why: "This is where the site has to look better than template vendors' sites, and still load fast. Every effect has to earn its place.",
+   steps: [
+    { t: "Media pipeline", checks: [
+      "Hero and property films through Mux, with a poster frame and adaptive streaming",
+      "Images through Cloudinary or next/image: AVIF, responsive sizes, blur placeholders",
+      "Matterport tours lazy-loaded behind a click, never on page load"],
+      out: "Media components", tools: "Mux, Cloudinary, Matterport",
+      prompt: `Add a media layer to the {{agent}} site: a <Film> component using Mux (poster, muted autoplay only on desktop hero, controls elsewhere), a <Gallery> with full-screen lightbox and keyboard navigation, and a <Tour> that shows a poster and loads the Matterport iframe only on click. Keep the home page under a 2.5s LCP on mobile.` },
+    { t: "Motion system", checks: [
+      "Lenis smooth scroll + GSAP ScrollTrigger for reveals and one signature moment",
+      "Page transitions between listings",
+      "prefers-reduced-motion respected everywhere",
+      "No layout shift from animation (CLS under 0.05)"],
+      out: "src/motion/*", tools: "GSAP, Lenis",
+      prompt: `Add the motion system for {{agent}}: Lenis smooth scrolling, GSAP ScrollTrigger reveals for section headings and image masks, and the one signature moment from the art direction. Use useGSAP with proper cleanup. Every animation must be disabled or reduced under prefers-reduced-motion. Then check CLS in the built-in browser and fix any shift.` }
+ ]},
+ { id: "leads", group: "Build", title: "Leads, CRM & AI", when: "Week 5",
+   why: "A luxury site earns its fee through enquiries. Every form lands in {{crm}} with the property and source attached, and nothing feels like a pop-up.",
+   steps: [
+    { t: "Lead capture", checks: [
+      "Private showing request on every property, with the property ID passed to the CRM",
+      "Seller valuation form on the Sell page",
+      "Off-market access request, approved by the agent",
+      "Booking through Cal.com for consultations",
+      "Each lead tagged with source page and UTM parameters"],
+      out: "Leads arriving in {{crm}}", tools: "{{crm}} API, Cal.com, Resend",
+      prompt: `Wire lead capture for {{agent}} into {{crm}}: server actions for showing requests (include property ID, address, price), seller valuations, and off-market access requests. Attach the source page and UTM parameters. Send the agent an email notification via Resend. Add spam protection (honeypot + rate limit). Test each form end to end against a {{crm}} sandbox or test account.` },
+    { t: "AI extras", checks: [
+      "Claude-written property story drafts inside Sanity Studio, always edited by the agent",
+      "Concierge chat answering from our own listing and neighbourhood data, handing off to the agent",
+      "AI virtual staging only on clearly labelled images"],
+      out: "Studio action + /api/concierge", tools: "Claude API, Sanity",
+      prompt: `Add two AI features to the {{agent}} site using the Claude API: (1) a Sanity Studio document action "Draft story" that writes a 150-word property story from the listing fields in the agreed tone of voice; (2) a concierge chat that answers only from our Sanity properties and neighbourhoods, never invents prices or facts, and offers to book a showing via the lead form when asked about viewing. Keys from env.` }
+ ]},
+ { id: "launch", group: "Ship", title: "QA & launch", when: "Week 6",
+   why: "Launch when the site is fast, findable, accessible and compliant, and the old site's URLs redirect.",
+   steps: [
+    { t: "Quality pass", checks: [
+      "Lighthouse mobile 90+ on Home, Property detail, Properties",
+      "WCAG 2.2 AA: keyboard, focus, alt text, contrast, captions on films",
+      "Tested on iPhone Safari, Android Chrome, desktop Safari/Chrome",
+      "All [VERIFY] claims checked and approved by the agent"],
+      out: "docs/qa.md", tools: "Built-in browser, Lighthouse",
+      prompt: `Run a launch QA pass on the {{agent}} preview: Lighthouse (mobile) on Home, /properties and one property page; keyboard-only navigation through the showing form; alt text and contrast audit; check the film captions; search the repo for [VERIFY]. Write docs/qa.md with pass/fail per item and fix everything you can.` },
+    { t: "SEO and go-live", checks: [
+      "Schema.org: RealEstateAgent, and Residence + Offer on each property page",
+      "Sitemap, robots, Open Graph images per listing",
+      "301 redirects from every old URL on the previous site",
+      "Search Console, analytics and the CRM checked live; DNS for {{domain}} moved"],
+      out: "Live on {{domain}}", tools: "Vercel, Search Console",
+      prompt: `Prepare {{agent}}'s site for launch on {{domain}}: add JSON-LD (RealEstateAgent sitewide; Residence + Offer on property pages), sitemap.xml including properties and neighbourhoods, robots.txt, and dynamic OG images per property. Crawl the old site's URLs (I'll paste the list or sitemap) and write 301 redirects in next.config. List the DNS records to change.` }
+ ]},
+ { id: "care", group: "Ship", title: "Care plan & case study", when: "Monthly",
+   why: "The retainer is where the agency's steady revenue comes from, and every launch becomes a case study for your own site.",
+   steps: [
+    { t: "Monthly care", checks: [
+      "New listings styled and published, sold listings moved to the archive",
+      "One journal or neighbourhood post per month",
+      "Monthly report: traffic, leads by source, top listings",
+      "Dependency updates and an uptime check"],
+      out: "reports/YYYY-MM.md", tools: "PostHog / GA4, {{crm}}",
+      prompt: `Write this month's report for {{agent}} in reports/<YYYY-MM>.md: visits, top pages, top properties, leads by form and source from {{crm}}, and 3 recommendations. Keep it to one page a busy agent will actually read.` },
+    { t: "Case study", checks: [
+      "Before/after screenshots and speed scores",
+      "Results after 90 days: leads, time on property pages, listing enquiries",
+      "Client quote, approved for use"],
+      out: "Case study for the agency site", tools: "Claude Code",
+      prompt: `Write a case study for the {{agent}} project for our agency site: the problem, what we built (design, listings, motion, leads), before/after speed scores from docs/research.md and docs/qa.md, and results after 90 days. 400 words, plain and specific. Mark any figure I haven't confirmed with [VERIFY].` }
+ ]}
+];
+
+const BENCH = [
+ { name: "The Oppenheim Group", url: "ogroup.com",
+   good: "Strong brand presence, interactive neighbourhood guides, a live map of active and pending listings, and listing pages that show views and saves.",
+   gap: "Built on Agent Image's platform. Motion and page structure follow a vendor template, and the listing experience is closer to a portal than a story." },
+ { name: "The Agency", url: "theagencyre.com",
+   good: "Editorial photography, confident type, and a brand that works across many offices and agents.",
+   gap: "A big network site. Individual agents get profile pages, not a site of their own. That's the opening for a boutique build." },
+ { name: "Carolwood Estates", url: "carolwood.com",
+   good: "Restraint: lots of space, large imagery, very little copy. Feels like a gallery.",
+   gap: "Little neighbourhood depth or tooling for sellers; lead capture is minimal." },
+ { name: "Development sites (Awwwards)", url: "awwwards.com/websites/real-estate",
+   good: "Single-property and residence sites set the bar for motion, film and storytelling.",
+   gap: "Usually one-off marketing sites with no live listings, CRM or SEO. We combine their craft with a working lead system." }
+];
+
+const STACK = [
+ ["Design", "Figma + Figma MCP", "Shared component library; each client is a re-skin, not a rebuild"],
+ ["Frontend", "Next.js on Vercel", "Fast, indexable listing pages, preview deploys"],
+ ["CMS", "Sanity", "Agent edits listings and posts without touching design"],
+ ["Listings", "Sanity (featured) + IDX API / RESO Web API", "Full creative control on exclusives, market search from the MLS"],
+ ["Motion", "GSAP + Lenis", "Scroll-driven, interruptible, reduced-motion aware"],
+ ["Media", "Mux, Cloudinary, Matterport", "Film and photography without slow pages"],
+ ["Leads", "Follow Up Boss or HubSpot, Cal.com, Resend", "Every enquiry lands in the CRM with context"],
+ ["AI", "Claude API", "Story drafts in Studio, a concierge grounded in our own data"],
+ ["Analytics", "PostHog or GA4, Search Console", "Monthly report and proof for case studies"]
+];
+
+/* ---------- state ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let brief = store.get("lrp-brief", {});
+let done = store.get("lrp-done", {});
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fill = (s, html) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => {
+  const v = (brief[k] || "").trim();
+  const text = v || "<" + (FIELDS.find(f => f.id === k)?.label.toLowerCase() || k) + ">";
+  return html ? "\u0000" + text + "\u0001" : text;
+});
+const fillHtml = s => esc(fill(s, true)).replace(/\u0000/g, "<mark>").replace(/\u0001/g, "</mark>");
+const fillPlain = s => fill(s, false);
+
+/* ---------- render ---------- */
+function renderFields() {
+  document.getElementById("fields").innerHTML = FIELDS.map(f =>
+    `<label for="f-${f.id}">${f.label}<input id="f-${f.id}" data-k="${f.id}" placeholder="${esc(f.ph)}" value="${esc(brief[f.id] || "")}" autocomplete="off"></label>`).join("");
+  document.querySelectorAll("#fields input").forEach(inp => inp.addEventListener("input", () => {
+    brief[inp.dataset.k] = inp.value; store.set("lrp-brief", brief); renderPhases(true);
+  }));
+}
+
+function stepKey(p, si, ci) { return `${p.id}.${si}.${ci}`; }
+
+function renderPhases(keepOpen) {
+  const open = keepOpen ? [...document.querySelectorAll("details.prompt[open]")].map(d => d.id) : [];
+  let n = 0;
+  const html = PHASES.map(p => {
+    n++;
+    const steps = p.steps.map((s, si) => {
+      const checks = s.checks.map((c, ci) => {
+        const k = stepKey(p, si, ci);
+        return `<li><label><input type="checkbox" id="c-${k.replace(/\./g, "-")}" data-k="${k}" ${done[k] ? "checked" : ""}><span>${fillHtml(c).replace(/<\/?mark>/g, "")}</span></label></li>`;
+      }).join("");
+      const total = s.checks.length, got = s.checks.filter((_, ci) => done[stepKey(p, si, ci)]).length;
+      const pid = `p-${p.id}-${si}`;
+      return `<article class="step ${got === total ? "complete" : ""}">
+        <div class="step-top"><h3>${esc(s.t)}</h3><span class="state">${got === total ? "Done" : got + " / " + total}</span></div>
+        <ul class="checks">${checks}</ul>
+        <div class="facts"><span><b>Deliverable</b><code>${esc(fillPlain(s.out))}</code></span><span><b>Tools</b>${esc(fillPlain(s.tools))}</span></div>
+        <details class="prompt" id="${pid}" ${open.includes(pid) ? "open" : ""}><summary>Claude Code prompt</summary>
+          <div class="prompt-box"><pre id="${pid}-text">${fillHtml(s.prompt)}</pre><button class="copy" type="button" data-src="${p.id}|${si}">Copy</button></div>
+        </details>
+      </article>`;
+    }).join("");
+    return `<section class="phase" id="${p.id}">
+      <div class="phase-head">
+        <div class="meta"><span class="num">${String(n).padStart(2, "0")}</span><span class="eyebrow">${p.group}</span><span class="when">${p.when}</span></div>
+        <h2>${esc(p.title)}</h2><p>${esc(fillPlain(p.why))}</p>
+      </div>${steps}</section>`;
+  }).join("");
+
+  const extra = `<section class="phase" id="benchmarks">
+      <div class="phase-head"><div class="meta"><span class="eyebrow">Reference</span></div><h2>Benchmarks</h2>
+      <p>The starting set for the competitor teardown. What each does well, and the gap a bespoke build can fill.</p></div>
+      <div class="bench">${BENCH.map(b => `<article><h3>${esc(b.name)}</h3><span class="url">${esc(b.url)}</span>
+        <dl><div><dt>Borrow</dt><dd>${esc(b.good)}</dd></div><div><dt>Gap</dt><dd>${esc(b.gap)}</dd></div></dl></article>`).join("")}</div>
+    </section>
+    <section class="phase" id="stack">
+      <div class="phase-head"><div class="meta"><span class="eyebrow">Reference</span></div><h2>Tech stack</h2>
+      <p>The default stack for every build. Change it per client only with a reason written in the brief.</p></div>
+      <div class="stack"><table><thead><tr><th>Layer</th><th>Pick</th><th>Why</th></tr></thead><tbody>
+      ${STACK.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
+    </section>`;
+
+  document.getElementById("phases").innerHTML = html + extra;
+  bindPhaseEvents();
+  renderRail();
+  renderProgress();
+}
+
+function phaseStats(p) {
+  let t = 0, g = 0;
+  p.steps.forEach((s, si) => s.checks.forEach((_, ci) => { t++; if (done[stepKey(p, si, ci)]) g++; }));
+  return { t, g };
+}
+
+function renderRail() {
+  const rail = document.getElementById("rail");
+  let last = "", n = 0;
+  const items = PHASES.map(p => {
+    n++;
+    const { t, g } = phaseStats(p);
+    const cls = g === 0 ? "" : g === t ? "full" : "part";
+    const head = p.group !== last ? `<span class="group">${p.group}</span>` : "";
+    last = p.group;
+    return `${head}<a href="#${p.id}" data-id="${p.id}"><span class="n">${String(n).padStart(2, "0")}</span><span>${esc(p.title)}</span><span class="tick ${cls}" aria-label="${g} of ${t} done"></span></a>`;
+  }).join("");
+  rail.innerHTML = items + `<span class="group">Reference</span>
+    <a href="#benchmarks" data-id="benchmarks"><span class="n">—</span><span>Benchmarks</span><span></span></a>
+    <a href="#stack" data-id="stack"><span class="n">—</span><span>Tech stack</span><span></span></a>`;
+  highlightRail();
+}
+
+function renderProgress() {
+  let t = 0, g = 0;
+  PHASES.forEach(p => { const s = phaseStats(p); t += s.t; g += s.g; });
+  document.getElementById("bar").style.width = (t ? g / t * 100 : 0) + "%";
+  document.getElementById("count").textContent = `${g} of ${t} tasks done`;
+}
+
+function bindPhaseEvents() {
+  document.querySelectorAll(".checks input").forEach(cb => cb.addEventListener("change", () => {
+    if (cb.checked) done[cb.dataset.k] = true; else delete done[cb.dataset.k];
+    store.set("lrp-done", done);
+    const scroll = window.scrollY;
+    renderPhases(true);
+    window.scrollTo(0, scroll);
+    const again = document.querySelector(`[data-k="${cb.dataset.k}"]`); if (again) again.focus({ preventScroll: true });
+  }));
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+    const [pid, si] = btn.dataset.src.split("|");
+    const text = fillPlain(PHASES.find(p => p.id === pid).steps[+si].prompt);
+    const ok = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1600); };
+    const fallback = () => {
+      const pre = btn.previousElementSibling, r = document.createRange();
+      r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      btn.textContent = "Press ⌘C";
+    };
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch { fallback(); }
+  }));
+}
+
+function highlightRail() {
+  const ids = [...PHASES.map(p => p.id), "benchmarks", "stack"];
+  let current = ids[0];
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 140) current = id;
+  }
+  document.querySelectorAll("#rail a").forEach(a => a.classList.toggle("active", a.dataset.id === current));
+}
+addEventListener("scroll", () => requestAnimationFrame(highlightRail), { passive: true });
+
+/* reset with inline confirm */
+function bindReset() {
+  const wrap = document.getElementById("reset-wrap");
+  wrap.innerHTML = `<button class="btn-quiet" id="reset" type="button">Reset checklist</button>`;
+  document.getElementById("reset").addEventListener("click", () => {
+    wrap.innerHTML = `<span class="confirm">Clear all checkmarks? <button type="button" id="yes">Clear</button><button type="button" class="btn-quiet" id="no">Cancel</button></span>`;
+    document.getElementById("yes").onclick = () => { done = {}; store.set("lrp-done", done); renderPhases(); bindReset(); };
+    document.getElementById("no").onclick = bindReset;
+  });
+}
+
+renderFields();
+renderPhases();
+bindReset();
+</script>
