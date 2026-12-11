@@ -405,3 +405,14 @@ kbd { font: 500 11px/1 var(--mono); color: var(--text-3); border: 1px solid var(
 /* keep long content inside the panes */
 .detail-in, .page-in { grid-template-columns: minmax(0, 1fr); }
 .detail-in > *, .page-in > *, .d-top .crumb, .crumbs > span { min-width: 0; }
+
+/* ---------- desktop: the page scrolls, not the panes ----------
+   The detail and page views flow with the document, so the mouse wheel always moves the page.
+   The sidebar and step list stay pinned beside them. 48px gutters either side of the app. */
+@media (min-width: 901px) {
+  .stage { height: auto; min-height: 100svh; padding: 16px 48px 48px; }
+  .app { height: auto; min-height: calc(100svh - 32px); overflow: clip; align-items: start; }
+  .side, .list { position: sticky; top: 16px; height: calc(100svh - 32px); }
+  .detail, .page { overflow: visible; min-height: calc(100svh - 32px); }
+  .d-top { top: 16px; }
+}

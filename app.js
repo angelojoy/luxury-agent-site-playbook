@@ -331,12 +331,13 @@
     save(); render();
     if (S.view.mode !== "phase") { page.scrollTop = 0; app.dataset.view = "list"; }
     else detail.scrollTop = 0;
+    toAppTop();
     if (opts.focus !== false) ensureInView();
   }
   function selectStep(si, toDetail = true) {
     S.view.step = si; save();
     $$(".row", list).forEach(r => r.setAttribute("aria-selected", String(+r.dataset.step === si)));
-    renderDetail(true); detail.scrollTop = 0;
+    renderDetail(true); detail.scrollTop = 0; toAppTop();
     if (toDetail && MOB.matches) app.dataset.view = "detail";
     const r = $(`.row[data-step="${si}"]`, list); r && r.scrollIntoView({ block: "nearest" });
   }
@@ -346,6 +347,12 @@
     if (!t) return;
     if (t.ph === ph) selectStep(t.si, app.dataset.view === "detail");
     else go("phase:" + t.ph.id, { step: t.si, detail: app.dataset.view === "detail" });
+  }
+  /* on desktop the page scrolls; if we're past the top of the app, bring its top back into view */
+  function toAppTop() {
+    if (MOB.matches) return;
+    const top = app.getBoundingClientRect().top;
+    if (top < 0) scrollBy({ top: top - 16, behavior: "auto" });
   }
   function ensureInView() {
     const r = $("#workspace").getBoundingClientRect();
