@@ -255,8 +255,8 @@
               <li><label class="chk" for="${id}"><input type="checkbox" id="${id}" data-k="${k}"${p.done[k] ? " checked" : ""}><span class="box" aria-hidden="true">${I.tick}</span><span class="txt">${esc(fillText(c))}</span></label></li>`; }).join("")}
           </ul>
         </section>
-        <section class="prompt" aria-label="Claude Code prompt">
-          <div class="prompt-head"><span class="lbl">${I.spark}Claude Code prompt</span><button class="btn sm quiet" data-act="copy">${I.copy}<span>Copy</span><kbd>C</kbd></button></div>
+        <section class="prompt" aria-label="Kraftier prompt">
+          <div class="prompt-head"><span class="lbl">${I.spark}Kraftier prompt</span><button class="btn sm quiet" data-act="copy">${I.copy}<span>Copy</span><kbd>C</kbd></button></div>
           <pre id="prompt-text">${fillHtml(step.prompt)}</pre>
           <div class="prompt-foot"><span>Highlighted values come from the client brief.</span><button class="linkbtn" data-go="brief">Edit brief</button></div>
         </section>

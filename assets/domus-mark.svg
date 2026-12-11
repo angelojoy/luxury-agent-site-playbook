@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Domus: a capital D turned on its back becomes an arched doorway. Outer arch = the house, inner arch = the door, keystone on top. -->
+  <defs>
+    <linearGradient id="g" x1="8" y1="6" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5e3bd"/>
+      <stop offset=".55" stop-color="#d8b57a"/>
+      <stop offset="1" stop-color="#a7834a"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 41V22a14 14 0 0 1 28 0v19" stroke="url(#g)" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M18.5 41V27.5a5.5 5.5 0 0 1 11 0V41" stroke="url(#g)" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M6 41h36" stroke="url(#g)" stroke-width="2.4"/>
+  <path d="M24 4.6l2.6 3.4L24 11.4 21.4 8z" fill="url(#g)"/>
+</svg>

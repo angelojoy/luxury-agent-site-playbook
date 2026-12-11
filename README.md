@@ -1,6 +1,8 @@
-# Luxury Agent Site Playbook
+<img src="assets/domus-mark.svg" width="56" alt="Domus logo">
 
-An eleven-phase process for designing and building premium websites for luxury real estate agents and boutique brokerages (think Oppenheim Group, Los Angeles).
+# Domus
+
+**The luxury agent site playbook.** An eleven-phase process for designing and building premium websites for luxury real estate agents and boutique brokerages (think Oppenheim Group, Los Angeles).
 
 **Live:** https://angelojoy.github.io/luxury-agent-site-playbook/
 
@@ -8,8 +10,8 @@ An eleven-phase process for designing and building premium websites for luxury r
 
 A workspace app in the style of Linear and Raycast:
 
-- **Clients.** Each client has a brief (agent, brokerage, market, price band, MLS, CRM, domain, repo folder) and a cover photo. Every Claude Code prompt fills in from the brief.
-- **Eleven phases, three panes.** Sidebar with progress rings, steps grouped by To do / In progress / Done, and a detail pane with the checklist, deliverable and prompt.
+- **Clients.** Each client has a brief (agent, brokerage, market, price band, MLS, CRM, domain, repo folder) and a cover photo. Every Kraftier prompt fills in from the brief.
+- **Eleven phases, three panes.** Sidebar with progress rings, steps grouped by To do / In progress / Done, and a detail pane with the checklist, deliverable and Kraftier prompt.
 - **Command menu.** `⌘K` jumps to any phase or step, copies any prompt, switches clients or changes theme.
 - **Keyboard first.** `J` `K` steps, `[` `]` phases, `X` mark done, `C` copy prompt, `B` brief, `N` new client, `T` theme, `?` all shortcuts.
 - **Private by default.** Progress is saved per client in your browser (localStorage). Nothing is sent anywhere.
